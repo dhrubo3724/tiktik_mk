@@ -49,9 +49,11 @@ class _UploadPageState extends State<UploadPage> {
       }
     } catch (_) {
       // Simulate pick in demo mode
-      context
-          .read<UploadBloc>()
-          .add(const SelectVideoEvent('/demo/sample_video.mp4'));
+      if (context.mounted) {
+        context
+            .read<UploadBloc>()
+            .add(const SelectVideoEvent('/demo/sample_video.mp4'));
+      }
     }
   }
 
